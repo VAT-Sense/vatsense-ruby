@@ -90,17 +90,17 @@ class Vatsense::Test::BatchesAndWebhooksTest < Minitest::Test
   end
 
   def test_list_results_and_delete
-    list = capture(:get, %r{localhost/batches\?}, {data: [BATCH], page: 2, limit: 10, total: 11, has_more: false})
+    list = capture(:get, %r{localhost/batches\?}, {object: "list", batches: [BATCH], page: 2, limit: 10, total: 11, has_more: false})
     page = @client.batches.list(page: 2, limit: 10)
     assert_equal({"page" => "2", "limit" => "10"}, URI.decode_www_form(list.first.uri.query).to_h)
     assert_equal(11, page.data.total)
-    assert_equal(ID, page.data.data.first.id)
+    assert_equal(ID, page.data.batches.first.id)
 
-    capture(:get, %r{localhost/batches/#{ID}/results}, {data: [{row: 1, vat_number: "GB288305674", result: "valid", confirmation_number: nil}], has_more: true, next_after: 1})
+    capture(:get, %r{localhost/batches/#{ID}/results}, {object: "list", results: [{row: 1, vat_number: "GB288305674", result: "valid", confirmation_number: nil}], has_more: true, next_after: 1})
     results = @client.batches.results(ID, after: 0, limit: 1)
     assert(results.data.has_more)
     assert_equal(1, results.data.next_after)
-    assert_equal("valid", results.data.data.first.result)
+    assert_equal("valid", results.data.results.first.result)
 
     capture(:delete, "http://localhost/batches/#{ID}", {object: "batch", id: ID, deleted: true})
     assert(@client.batches.delete(ID).data.deleted)

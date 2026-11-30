@@ -21,10 +21,17 @@ module Vatsense
 
       # @see Vatsense::Models::BatchResultsResponse#data
       class Data < Vatsense::Internal::Type::BaseModel
-        # @!attribute data
+        # @!attribute results
+        #   The checked rows, in row order.
         #
         #   @return [Array<Vatsense::Models::BatchResult>]
-        required :data, -> { Vatsense::Internal::Type::ArrayOf[Vatsense::Models::BatchResult] }
+        required :results, -> { Vatsense::Internal::Type::ArrayOf[Vatsense::Models::BatchResult] }
+
+        # @!attribute object
+        #   Always `list`.
+        #
+        #   @return [String, nil]
+        optional :object, String
 
         # @!attribute has_more
         #
