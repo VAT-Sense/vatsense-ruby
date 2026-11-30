@@ -97,6 +97,10 @@ module Vatsense
 
   BatchResult = Vatsense::Models::BatchResult
 
+  Confirmation = Vatsense::Models::Confirmation
+
+  ConfirmationResponse = Vatsense::Models::ConfirmationResponse
+
   TaxRate = Vatsense::Models::TaxRate
 
   UsageRetrieveParams = Vatsense::Models::UsageRetrieveParams

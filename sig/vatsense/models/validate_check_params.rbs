@@ -1,12 +1,16 @@
 module Vatsense
   module Models
     type validate_check_params =
-      { consultation_optional: bool, eori_number: String, requester_vat_number: String, vat_number: String, match_address: String, match_city: String, match_company_name: String, match_postcode: String, match_street: String }
+      { confirmation_number: bool, consultation_optional: bool, eori_number: String, requester_vat_number: String, vat_number: String, match_address: String, match_city: String, match_company_name: String, match_postcode: String, match_street: String }
       & Vatsense::Internal::Type::request_parameters
 
     class ValidateCheckParams < Vatsense::Internal::Type::BaseModel
       extend Vatsense::Internal::Type::RequestParameters::Converter
       include Vatsense::Internal::Type::RequestParameters
+
+      attr_reader confirmation_number: bool?
+
+      def confirmation_number=: (bool) -> bool
 
       attr_reader consultation_optional: bool?
 
@@ -45,6 +49,7 @@ module Vatsense
       def vat_number=: (String) -> String
 
       def initialize: (
+        ?confirmation_number: bool,
         ?consultation_optional: bool,
         ?eori_number: String,
         ?match_address: String,
@@ -58,6 +63,7 @@ module Vatsense
       ) -> void
 
       def to_hash: -> {
+        confirmation_number: bool,
         consultation_optional: bool,
         eori_number: String,
         match_address: String,

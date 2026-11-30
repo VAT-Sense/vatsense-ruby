@@ -2,6 +2,7 @@ module Vatsense
   module Resources
     class Validate
       def check: (
+        ?confirmation_number: bool,
         ?consultation_optional: bool,
         ?eori_number: String,
         ?match_address: String,

@@ -55,6 +55,14 @@ module Vatsense
       #   @return [Boolean, nil]
       optional :consultation_optional, Vatsense::Internal::Type::Boolean
 
+      # @!attribute confirmation_number
+      #   Send `true` to include a `confirmation_number` in this answer, or `false` to
+      #   leave it out, whatever your account's request defaults say. Leave it out to
+      #   follow the defaults.
+      #
+      #   @return [Boolean, nil]
+      optional :confirmation_number, Vatsense::Internal::Type::Boolean
+
       # @!attribute match_street
       #   The street line you hold, looked for in the registered address.
       #
@@ -79,7 +87,7 @@ module Vatsense
       #   @return [String, nil]
       optional :vat_number, String
 
-      # @!method initialize(eori_number: nil, requester_vat_number: nil, vat_number: nil, match_address: nil, match_city: nil, match_company_name: nil, match_postcode: nil, match_street: nil, consultation_optional: nil, request_options: {})
+      # @!method initialize(eori_number: nil, requester_vat_number: nil, vat_number: nil, match_address: nil, match_city: nil, match_company_name: nil, match_postcode: nil, match_street: nil, consultation_optional: nil, confirmation_number: nil, request_options: {})
       #   Some parameter documentations has been truncated, see
       #   {Vatsense::Models::ValidateCheckParams} for more details.
       #
