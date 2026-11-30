@@ -95,7 +95,7 @@ end
 after = 0
 loop do
   page = client.batches.results(batch.id, after: after, limit: 1000).data
-  page.data.each { |row| puts [row.vat_number, row.result, row.company_name].join(" ") }
+  page.results.each { |row| puts [row.vat_number, row.result, row.company_name].join(" ") }
   break unless page.has_more
 
   after = page.next_after

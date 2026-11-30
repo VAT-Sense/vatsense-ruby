@@ -21,10 +21,17 @@ module Vatsense
 
       # @see Vatsense::Models::BatchListResponse#data
       class Data < Vatsense::Internal::Type::BaseModel
-        # @!attribute data
+        # @!attribute batches
+        #   The batches on this page, newest first.
         #
         #   @return [Array<Vatsense::Models::Batch>]
-        required :data, -> { Vatsense::Internal::Type::ArrayOf[Vatsense::Models::Batch] }
+        required :batches, -> { Vatsense::Internal::Type::ArrayOf[Vatsense::Models::Batch] }
+
+        # @!attribute object
+        #   Always `list`.
+        #
+        #   @return [String, nil]
+        optional :object, String
 
         # @!attribute has_more
         #
