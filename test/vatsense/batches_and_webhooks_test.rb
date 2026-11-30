@@ -122,6 +122,37 @@ class Vatsense::Test::BatchesAndWebhooksTest < Minitest::Test
     assert_equal("VSC-ABC", result.data.confirmation_number)
   end
 
+  def test_validate_sends_confirmation_number
+    sent = capture(:get, %r{localhost/validate}, {valid: true, confirmation_number: "VS-TEST-5DBG-PYSH-WD3E"})
+
+    @client.validate.check(vat_number: "DE100000016", confirmation_number: true)
+
+    assert_equal("true", URI.decode_www_form(sent.first.uri.query).to_h["confirmation_number"])
+  end
+
+  def test_confirmations_retrieve_reads_the_record
+    record = {
+      confirmation_number: "VS-TEST-5DBG-PYSH-WD3E",
+      test: true,
+      kind: "vat",
+      number: "DE100000016",
+      valid: true,
+      consultation_number: nil,
+      source: "vies",
+      format: 2,
+      intact: true
+    }
+    sent = capture(:get, %r{localhost/confirmations/VS-TEST-5DBG-PYSH-WD3E}, record)
+
+    found = @client.confirmations.retrieve("VS-TEST-5DBG-PYSH-WD3E").data
+
+    assert_equal(1, sent.length)
+    assert_equal("DE100000016", found.number)
+    assert_equal(true, found.intact)
+    assert_equal(2, found.format)
+    assert_raises(ArgumentError) { @client.confirmations.retrieve("") }
+  end
+
   def sign(timestamp, body, secret = SECRET)
     OpenSSL::HMAC.hexdigest("SHA256", secret, "#{timestamp}.#{body}")
   end

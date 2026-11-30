@@ -55,6 +55,10 @@ module Vatsense
     # @return [Vatsense::Resources::Batches]
     attr_reader :batches
 
+    # Confirmation numbers: the signed record behind each answered check
+    # @return [Vatsense::Resources::Confirmations]
+    attr_reader :confirmations
+
     # @api private
     #
     # @param security [Hash{Symbol=>Boolean}]
@@ -129,6 +133,7 @@ module Vatsense
       @usage = Vatsense::Resources::Usage.new(client: self)
       @sandbox = Vatsense::Resources::Sandbox.new(client: self)
       @batches = Vatsense::Resources::Batches.new(client: self)
+      @confirmations = Vatsense::Resources::Confirmations.new(client: self)
     end
   end
 end
