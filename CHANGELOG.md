@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/VAT-Sense/vatsense-ruby/compare/v0.3.1...v0.4.0) (2026-11-30)
+
+
+### Features
+
+* confirmations lookup and confirmation_number on validate ([#13](https://github.com/VAT-Sense/vatsense-ruby/issues/13)) ([0c006f4](https://github.com/VAT-Sense/vatsense-ruby/commit/0c006f4605e17d82839c48e23b4f145f1f183acc))
+
 ## [0.3.1](https://github.com/VAT-Sense/vatsense-ruby/compare/v0.3.0...v0.3.1) (2026-11-30)
 
 
