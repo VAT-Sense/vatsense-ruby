@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.1](https://github.com/VAT-Sense/vatsense-ruby/compare/v0.3.0...v0.3.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* **batches:** read list rows from batches and result rows from results ([#11](https://github.com/VAT-Sense/vatsense-ruby/issues/11)) ([6816766](https://github.com/VAT-Sense/vatsense-ruby/commit/68167668e4875ca759158f2e2d8619408925b0e8))
+
 ## [0.3.0](https://github.com/VAT-Sense/vatsense-ruby/compare/v0.2.0...v0.3.0) (2026-11-22)
 
 
